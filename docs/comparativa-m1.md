@@ -51,20 +51,30 @@ descuento > 1 -> -50
 ```
 
 ### 3. Suite final de tests · GitHub Copilot (`lab/clase1-copilot`)
-Los 7 tests pasaron en verde con `vitest ^5.1.2`. Fragmento de `web/src/carrito/calcularTotal.test.ts` en esa rama:
+Los 7 tests pasaron en verde con `vitest ^5.1.2`. Salida real de `npm --prefix web test` en esa rama:
 
-```ts
-describe("calcularTotal", () => {
-  it("devuelve cero para un carrito vacío", () => { /* ... */ });
-  it("aplica el descuento y redondea el total a dos decimales", () => { /* ... */ });
-  it("lanza un error si una cantidad es negativa", () => { /* ... */ });
-  it("lanza un error si el descuento está fuera del rango de cero a uno", () => { /* ... */ });
-  it("lanza un error si el precio es negativo", () => { /* ... */ });
-  it("lanza un error si el precio no es finito", () => { /* ... */ });
-  it("lanza un error si la cantidad no es finita", () => { /* ... */ });
-});
+```text
+ RUN  v5.1.2 C:/Users/sergi/Documents/Alkemy/IA-FeriaAndina/web
+
+ ✓ src/carrito/calcularTotal.test.ts (7 tests) 7ms
+   ✓ calcularTotal (7)
+     ✓ devuelve cero para un carrito vacío 2ms
+     ✓ aplica el descuento y redondea el total a dos decimales 0ms
+     ✓ lanza un error si una cantidad es negativa 1ms
+     ✓ lanza un error si el descuento está fuera del rango de cero a uno 0ms
+     ✓ lanza un error si el precio es negativo 0ms
+     ✓ lanza un error si el precio no es finito 0ms
+     ✓ lanza un error si la cantidad no es finita 0ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Duration  260ms
 ```
-
+## Comandos
+- Instalar dependencias: npm --prefix web install
+- Correr tests: npm --prefix web test
+- Revisar estilo: npm --prefix web run lint (pendiente de configurar)
+  
 ## Qué acepté, qué corregí y por qué
 - **Qué acepté:** En ambas herramientas acepté la estructura de `web/src/carrito/calcularTotal.ts`, el tipado sin `any`, la nomenclatura del dominio en español y el redondeo a 2 decimales. En Antigravity acepté además el tipado `readonly ItemCarrito[]`, el uso de `Number.EPSILON` para redondeo, la verificación inicial en Node.js v24 sin instalar paquetes sin permiso y la configuración de `tsconfig.json` en modo estricto (`strict: true`).
 - **Qué corregí y por qué:**
