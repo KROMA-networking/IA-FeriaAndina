@@ -10,17 +10,25 @@ export interface ItemCarrito {
 
 /**
  * Calcula el importe total del carrito redondeado a 2 decimales.
- * Lanza un error si algún producto tiene una cantidad negativa.
+ * Lanza un error si algún producto tiene cantidad, precio o descuento inválidos.
  */
 export function calcularTotal(items: readonly ItemCarrito[]): number {
   let total = 0;
 
   for (const item of items) {
-    if (item.cantidad < 0) {
+    if (!Number.isFinite(item.cantidad) || item.cantidad < 0) {
       throw new Error('Cantidad inválida');
     }
 
+    if (!Number.isFinite(item.precio) || item.precio < 0) {
+      throw new Error('Precio inválido');
+    }
+
     const descuento = item.descuento ?? 0;
+    if (!Number.isFinite(descuento) || descuento < 0 || descuento > 1) {
+      throw new Error('Descuento inválido');
+    }
+
     total += item.precio * item.cantidad * (1 - descuento);
   }
 
