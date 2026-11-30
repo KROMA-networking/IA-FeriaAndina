@@ -76,4 +76,13 @@ describe("calcularTotal", () => {
 El prompt exigía lanzar `"Cantidad inválida"` solo cuando alguna cantidad fuera negativa, pero no contemplaba **valores no finitos (`NaN`, `Infinity`) ni rangos inválidos en `precio` y `descuento`**.
 
 En ambas herramientas, la primera versión pasó todos los tests generados a partir del prompt, pero al ejecutar un probe manual con entradas patológicas aparecieron fallas silenciosas:
-- `{ precio: NaN, cantidad: 1 }` devolvía
+- `{ precio: NaN, cantidad: 1 }` devolvía `NaN` sin lanzar error.
+- `{ precio: Infinity, cantidad: 1 }` devolvía `Infinity`.
+- `{ precio: -10, cantidad: 1 }` devolvía `-10`.
+- `{ precio: 100, cantidad: 1, descuento: -0.2 }` cobraba un recargo (`120`), y `descuento: 1.5` terminaba en un importe negativo (`-50`).
+
+Esto mostró que los tests derivados solo del enunciado no alcanzan para garantizar robustez: fue necesario probar casos límite a mano y pedir validaciones explícitas (`Number.isFinite`, `precio >= 0` y `0 <= descuento <= 1`).
+
+## Para qué tarea usaría cada herramienta
+- **GitHub Copilot (VS Code):** Lo usaría para desarrollo cotidiano sobre un entorno ya armado, iteraciones rápidas y tests puntuales. Requirió menos aprobaciones intermedias de terminal y generó 7 tests bien separados por escenario.
+- **Antigravity:** Lo usaría para configuración inicial del proyecto, diagnóstico de errores de entorno y tareas donde respetar estrictamente las reglas del repositorio es crítico. Cumplió al pie de la letra `AGENTS.md` (consultó 3 veces antes de instalar o modificar dependencias), dejó TypeScript estricto verificable con `typecheck` y explicó con precisión la causa raíz del bloqueo de Rolldown en Windows.
