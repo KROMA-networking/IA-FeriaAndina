@@ -74,3 +74,13 @@ Se devuelve ante errores inesperados del servidor o de la base de datos. El deta
 - Controlador: `api/src/controladores/productos.controller.ts`
 - Servicio: `api/src/servicios/productos.service.ts`
 - Tests: `api/src/rutas/productos.routes.test.ts` (se ejecutan con `npm test` dentro de `api/`, mockeando la conexión `pg`).
+
+### Cómo probarlo localmente
+
+1. Crear una base PostgreSQL y ejecutar `api/sql/schema.sql` y luego `api/sql/datos-prueba.sql`.
+2. Definir las variables de conexión de `pg` en la terminal (no se guardan en el repo):
+   `PGHOST`, `PGPORT`, `PGUSER`, `PGPASSWORD`, `PGDATABASE`.
+3. Levantar el servidor con `npm --prefix api run dev` (puerto 3000 por defecto, o `PORT`).
+4. Probar, por ejemplo: `http://localhost:3000/productos?cooperativaId=1&pagina=2`.
+
+> `precio` es un entero en pesos. Una página fuera de rango devuelve `200` con `[]`.
