@@ -1,0 +1,37 @@
+.catalogo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #1f2933;
+}
+
+.lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: contents;
+}
+
+.mensaje {
+  margin: 0;
+  color: #4b5563;
+}
+
+.error {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background-color: #fde8e8;
+  color: #9b2c2c;
+}

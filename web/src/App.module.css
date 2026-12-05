@@ -1,0 +1,16 @@
+.principal {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.encabezado {
+  margin-bottom: 1.5rem;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 2rem;
+  color: #2f5d50;
+}
