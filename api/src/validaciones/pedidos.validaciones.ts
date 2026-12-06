@@ -6,13 +6,20 @@ export interface PedidoBodyLocals {
   cantidad: number;
 }
 
+export const MAX_ENTERO_POSTGRES = 2_147_483_647;
+
 function leerEnteroPositivoDeObjeto(objeto: object, clave: string): number | null {
   if (!Object.prototype.hasOwnProperty.call(objeto, clave)) {
     return null;
   }
 
   const valor = Object.getOwnPropertyDescriptor(objeto, clave)?.value;
-  if (typeof valor !== 'number' || !Number.isSafeInteger(valor) || valor < 1) {
+  if (
+    typeof valor !== 'number' ||
+    !Number.isSafeInteger(valor) ||
+    valor < 1 ||
+    valor > MAX_ENTERO_POSTGRES
+  ) {
     return null;
   }
 
