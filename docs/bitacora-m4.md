@@ -105,9 +105,19 @@ Diagnóstico de la IA sobre `api/src/servicios/pedidos.service.ts` (sin cambios 
 
 | Smell | Archivo | Commit |
 |---|---|---|
-| Función larga | `api/src/servicios/pedidos.service.ts` | (completar) |
-| Tipo que no coincide con el valor real (`creadoEn`) | `api/src/servicios/pedidos.service.ts` | (completar) |
+| Función larga (`crearPedido`, ~90 líneas) | `api/src/servicios/pedidos.service.ts` | `267e994` |
+| Tipo que no coincide con el valor real (`creadoEn`) | `api/src/servicios/pedidos.service.ts` | `dceac71` |
 
+- Refactor 1: extraje `bloquearProductoParaPedido`, `descontarStockProducto` e
+  `insertarPedido`; `crearPedido` quedó como orquestador de la transacción. Los 64 tests
+  (incluidos los 42 de integración) pasaron antes y después. Observación: los tres
+  parámetros numéricos de `descontarStockProducto` van en distinto orden que en
+  `bloquearProductoParaPedido` y es fácil mezclarlos; lo acepté pero lo anoto.
+- Refactor 2: en lugar de convertir el valor con `.toISOString()` como proponía la IA,
+  corregí el tipo a `Date`, que es lo que devuelve `pg`. Es un cambio de una línea que no
+  altera el JSON de salida. Los 64 tests siguieron en verde.
+
+  
 ## Code review (PR: link)
 | Comentario de la IA | Veredicto | Motivo |
 |---|---|---|
