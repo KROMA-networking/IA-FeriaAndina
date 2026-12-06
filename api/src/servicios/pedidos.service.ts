@@ -16,7 +16,7 @@ export interface Pedido {
   subtotal: number;
   descuento: number;
   total: number;
-  creadoEn: string;
+  creadoEn: Date;
 }
 
 export type ResultadoCrearPedido =
